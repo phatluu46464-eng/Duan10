@@ -1,0 +1,433 @@
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;700&display=swap");
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0f0c29; /* Tím đậm */
+  background: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+  font-family: "Montserrat", sans-serif;
+}
+
+/* Container chính giả lập cửa sổ trình duyệt trên máy tính */
+.desktop-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.browser-window {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Phần nội dung trang web chính */
+.content-container {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Hiệu ứng lấp lánh nền */
+.sparkles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at center,
+    transparent,
+    rgba(255, 0, 222, 0.1)
+  );
+  animation: sparkle-float 10s infinite;
+}
+
+@keyframes sparkle-float {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Thẻ văn bản mờ mờ đục trung tâm */
+.message-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 50px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  max-width: 800px;
+  z-index: 10;
+}
+
+.neon-title {
+  font-family: "Great Vibes", cursive;
+  font-size: 5rem;
+  color: #fff;
+  text-shadow:
+    0 0 10px #fff,
+    0 0 20px #ff00de,
+    0 0 40px #ff00de,
+    0 0 80px #ff00de;
+  margin: 0 0 30px 0;
+}
+
+.neon-body {
+  font-size: 1.5rem;
+  color: #fff;
+  line-height: 1.6;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #ff00de;
+  margin: 0;
+}
+
+.highlight {
+  color: #ff00de;
+  font-weight: bold;
+}
+
+/* Dải dải lụa và ảnh trôi nổi */
+.image-stream {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none; /* Cho phép click xuyên qua ảnh */
+}
+
+.silk-ribbon {
+  position: absolute;
+  width: 100%;
+  height: 50px;
+  background: rgba(255, 0, 222, 0.3);
+  top: 20%;
+  left: 0;
+  filter: blur(10px);
+  animation: ribbon-wave 5s infinite;
+}
+
+@keyframes ribbon-wave {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+.polaroid {
+  position: absolute;
+  width: 150px;
+  height: 200px;
+  background: white;
+  padding: 10px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+  border-radius: 5px;
+  right: -200px; /* Bắt đầu ngoài màn hình bên phải */
+  animation: polaroid-float linear infinite;
+}
+
+.polaroid img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+@keyframes polaroid-float {
+  from {
+    right: -200px;
+  }
+  to {
+    right: 100%;
+  }
+}
+
+/* Thêm hiệu ứng cho từng ảnh */
+.polaroid.p1 {
+  top: 30%;
+  animation-duration: 20s;
+  animation-delay: 0s;
+  transform: rotate(5deg);
+}
+.polaroid.p2 {
+  top: 50%;
+  animation-duration: 22s;
+  animation-delay: 5s;
+  transform: rotate(-3deg);
+}
+.polaroid.p3 {
+  top: 20%;
+  animation-duration: 25s;
+  animation-delay: 10s;
+  transform: rotate(8deg);
+}
+.polaroid.p4 {
+  top: 60%;
+  animation-duration: 21s;
+  animation-delay: 15s;
+  transform: rotate(-6deg);
+}
+.polaroid.p5 {
+  top: 40%;
+  animation-duration: 23s;
+  animation-delay: 20s;
+  transform: rotate(10deg);
+}
+.polaroid.p6 {
+  top: 70%;
+  animation-duration: 24s;
+  animation-delay: 25s;
+  transform: rotate(-8deg);
+}
+
+.icons {
+  display: flex;
+  gap: 15px;
+}
+
+.icon {
+  width: 30px;
+  height: 30px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.8;
+}
+
+/* Responsive cho thiết bị di động */
+@media (max-width: 768px) {
+  .neon-title {
+    font-size: 3rem;
+  }
+  .neon-body {
+    font-size: 1.2rem;
+  }
+  .message-card {
+    padding: 30px;
+  }
+  .polaroid {
+    width: 100px;
+    height: 130px;
+  }
+  .polaroid img {
+    height: 100px;
+  }
+}
+/* Lời chúc ban đầu sẽ ẩn và mờ đi */
+#long-message {
+  opacity: 0;
+  transform: translateY(20px); /* Hơi dịch xuống dưới một chút */
+  transition: all 2s ease; /* Hiệu ứng hiện ra từ từ trong 2 giây */
+  pointer-events: none; /* Không cho tương tác khi đang ẩn */
+}
+
+/* Khi có class 'reveal', lời chúc sẽ hiện lên */
+#long-message.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Thêm hiệu ứng nháy nhẹ cho tiêu đề để người ấy biết là nhấn được */
+.neon-title {
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+#long-message {
+  opacity: 0; /* Ẩn đi hoàn toàn */
+  transition: opacity 2s ease; /* Hiệu ứng hiện ra từ từ trong 2 giây */
+  pointer-events: none; /* Không cho chạm vào khi đang ẩn */
+}
+
+/* Khi có class này (do JS thêm vào), lời chúc sẽ hiện lên */
+#long-message.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+/* Định dạng cho từng đốm sáng */
+.sparkle {
+  position: absolute;
+  border-radius: 700%;
+  filter: blur(0.5px);
+  z-index: 6;
+  pointer-events: none;
+  /* Gán mặc định để nếu JS lỗi nó vẫn hiện, nhưng JS sẽ override lại sau */
+  right: -100px;
+  animation:
+    flicker 2s infinite ease-in-out,
+    polaroid-float 20s linear infinite;
+}
+
+/* Hiệu ứng nhấp nháy to nhỏ */
+@keyframes flicker {
+  50%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* Hiệu ứng trôi từ phải sang trái (Dùng chung với ảnh Polaroid) */
+@keyframes polaroid-float {
+  from {
+    right: -100px;
+  }
+  to {
+    right: 110%;
+  }
+}
+/* Căn giữa toàn bộ nội dung trên màn hình */
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center; /* Căn giữa theo chiều ngang */
+  align-items: center; /* Căn giữa theo chiều dọc */
+  background: #0f0c29; /* Màu nền tối lãng mạn */
+  overflow: hidden;
+}
+
+.envelope-wrapper {
+  cursor: pointer;
+  text-align: center; /* Căn giữa chữ so với biểu tượng */
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px; /* Khoảng cách giữa lá thư và dòng chữ */
+}
+
+/* Phóng lớn lá thư */
+.envelope {
+  font-size: 150px; /* Lớn hơn xíu (tầm 150px là rất đẹp) */
+  filter: drop-shadow(0 0 20px #ff00de);
+  animation: float 3s ease-in-out infinite;
+  user-select: none; /* Không cho bôi đen icon */
+}
+
+/* Phóng lớn và làm đẹp dòng chữ gợi ý */
+.text {
+  color: white;
+  font-size: 1.8rem; /* Chữ to rõ ràng hơn */
+  font-family: "Dancing Script", cursive; /* Dùng font mềm mại cho lãng mạn */
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  opacity: 0.8;
+}
+
+/* Hiệu ứng phóng to khi di chuột vào (hoặc chạm vào) */
+.envelope-wrapper:hover {
+  transform: scale(1.15);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-30px);
+  } /* Bay lên xuống biên độ lớn hơn xíu */
+}
+#long-message.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  /* Thêm hiệu ứng phát sáng nhẹ cho toàn bộ khối văn bản */
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+  filter: drop-shadow(0 0 5px rgba(255, 0, 222, 0.2));
+}
+
+/* Thêm hiệu ứng nháy cho con trỏ chuột lúc gõ (tùy chọn) */
+#long-message::after {
+  content: "|";
+  animation: blinkCursor 0.8s infinite;
+}
+
+@keyframes blinkCursor {
+  50% {
+    opacity: 0;
+  }
+}
+/* --- PHẦN DÀNH RIÊNG CHO ĐIỆN THOẠI (Mobile) --- */
+@media (max-width: 768px) {
+  /* 1. Thu nhỏ tiêu đề để không bị tràn màn hình */
+  .neon-title {
+    font-size: 2.5rem !important; /* Nhỏ lại vừa mắt trên đt */
+    padding: 0 10px;
+  }
+
+  /* 2. Điều chỉnh lại khung lời chúc */
+  .message-card {
+    width: 95% !important;
+    padding: 20px !important;
+    margin: 10px;
+  }
+
+  .neon-body {
+    font-size: 1.1rem !important; /* Chữ lời chúc dễ đọc trên màn hình nhỏ */
+  }
+
+  /* 3. Thu nhỏ ảnh Polaroid trên dòng sông */
+  .polaroid {
+    width: 100px !important; /* Thu nhỏ ảnh lại */
+    height: 140px !important;
+  }
+
+  .polaroid img {
+    height: 110px !important;
+  }
+
+  /* 4. Chỉnh lại lá thư ở trang bìa */
+  .envelope {
+    font-size: 100px !important; /* Lá thư nhỏ lại cho cân đối */
+  }
+
+  .text {
+    font-size: 1.2rem !important;
+  }
+}
+
+/* --- PHẦN DÀNH CHO MÀN HÌNH LỚN (Laptop/PC) --- */
+@media (min-width: 1024px) {
+  .neon-title {
+    font-size: 5rem;
+  }
+  .message-card {
+    max-width: 800px;
+  }
+}
